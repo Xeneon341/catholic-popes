@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Popes of the Catholic Church</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #0a0a0f;
+      --bg-card: rgba(14, 14, 22, 0.92);
+      --gold-dark: #8a6a1a;
+      --gold: #c9a84c;
+      --gold-light: #f0d080;
+      --gold-dim: rgba(201, 168, 76, 0.18);
+      --cream: #f5f0e8;
+      --cream-dim: rgba(245, 240, 232, 0.6);
+      --navy: #0d1020;
+      --border: rgba(201, 168, 76, 0.25);
+      --border-hover: rgba(240, 208, 128, 0.7);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--cream);
+      font-family: 'EB Garamond', Georgia, serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle cross/geometric background pattern */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-image:
+        /* Cross pattern */
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 38px,
+          rgba(201, 168, 76, 0.028) 38px,
+          rgba(201, 168, 76, 0.028) 40px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 38px,
+          rgba(201, 168, 76, 0.028) 38px,
+          rgba(201, 168, 76, 0.028) 40px
+        ),
+        /* Diagonal fine lines */
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 78px,
+          rgba(201, 168, 76, 0.012) 78px,
+          rgba(201, 168, 76, 0.012) 79px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          transparent,
+          transparent 78px,
+          rgba(201, 168, 76, 0.012) 78px,
+          rgba(201, 168, 76, 0.012) 79px
+        );
+      pointer-events: none;
+    }
+
+    /* Radial vignette overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(30, 20, 5, 0) 0%, rgba(5, 5, 10, 0.5) 100%);
+      pointer-events: none;
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      text-align: center;
+      padding: 64px 20px 48px;
+      position: relative;
+    }
+
+    .header-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeDown 0.8s ease forwards 0.1s;
+    }
+
+    .header-ornament-line {
+      height: 1px;
+      width: 120px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .header-ornament svg {
+      fill: var(--gold);
+      opacity: 0.85;
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.8rem, 4vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 50%, #a07830 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.15;
+      margin-bottom: 12px;
+      opacity: 0;
+      animation: fadeDown 0.9s ease forwards 0.25s;
+    }
+
+    .subtitle {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      color: var(--cream-dim);
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+      opacity: 0;
+      animation: fadeDown 0.9s ease forwards 0.4s;
+    }
+
+    .header-rule {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 28px;
+      opacity: 0;
+      animation: fadeDown 0.9s ease forwards 0.55s;
+    }
+
+    .header-rule span {
+      display: block;
+      height: 1px;
+      width: 180px;
+      background: linear-gradient(90deg, transparent, var(--gold) 40%, var(--gold-light) 60%, var(--gold) 80%, transparent);
+    }
+
+    .header-rule-dot {
+      width: 5px;
+      height: 5px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    /* ─── CONTROLS ─── */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 36px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.7s;
+    }
+
+    .search-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      fill: var(--gold);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    #search {
+      width: 100%;
+      background: rgba(14, 14, 22, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 11px 16px 11px 44px;
+      color: var(--cream);
+      font-family: 'EB Garamond', serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.03em;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    #search::placeholder {
+      color: rgba(245, 240, 232, 0.3);
+      font-style: italic;
+    }
+
+    #search:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.12), 0 0 20px rgba(201, 168, 76, 0.08);
+    }
+
+    .era-filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .era-btn {
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 7px 16px;
+      border-radius: 50px;
+      border: 1px solid var(--border);
+      background: rgba(14, 14, 22, 0.8);
+      color: rgba(245, 240, 232, 0.55);
+      cursor: pointer;
+      transition: all 0.22s ease;
+      white-space: nowrap;
+    }
+
+    .era-btn:hover {
+      border-color: rgba(201, 168, 76, 0.5);
+      color: var(--gold-light);
+      background: rgba(201, 168, 76, 0.07);
+    }
+
+    .era-btn.active {
+      background: linear-gradient(135deg, rgba(201, 168, 76, 0.22), rgba(160, 120, 48, 0.18));
+      border-color: var(--gold);
+      color: var(--gold-light);
+      box-shadow: 0 0 14px rgba(201, 168, 76, 0.2), inset 0 0 8px rgba(201, 168, 76, 0.08);
+    }
+
+    /* ─── COUNT BAR ─── */
+    .count-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding: 0 4px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.85s;
+    }
+
+    .count-text {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--cream-dim);
+      letter-spacing: 0.04em;
+    }
+
+    .count-text strong {
+      color: var(--gold-light);
+      font-style: normal;
+      font-weight: 500;
+    }
+
+    /* ─── GRID ─── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 20px;
+    }
+
+    /* ─── CARD ─── */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--gold);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      cursor: default;
+      transition: transform 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  box-shadow 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  border-color 0.28s ease,
+                  opacity 0.35s ease;
+      opacity: 0;
+      transform: translateY(12px);
+      /* Subtle inner texture */
+      background-image:
+        linear-gradient(135deg, rgba(201, 168, 76, 0.03) 0%, transparent 60%),
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 10px,
+          rgba(201, 168, 76, 0.012) 10px,
+          rgba(201, 168, 76, 0.012) 11px
+        );
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(240, 208, 128, 0.6);
+      border-top-color: var(--gold-light);
+      box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.5),
+        0 0 24px rgba(201, 168, 76, 0.18),
+        0 0 60px rgba(201, 168, 76, 0.08),
+        inset 0 0 20px rgba(201, 168, 76, 0.04);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 125%; /* ~portrait aspect ratio */
+      overflow: hidden;
+      background: linear-gradient(160deg, #0d1020 0%, #12101a 100%);
+    }
+
+    .card-img-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 50%;
+      background: linear-gradient(to bottom, transparent, rgba(10, 10, 20, 0.85));
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 0.45s ease, filter 0.3s ease;
+      filter: sepia(0.15) brightness(0.92) contrast(1.05);
+    }
+
+    .card:hover img {
+      transform: scale(1.04);
+      filter: sepia(0.08) brightness(1.0) contrast(1.05);
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 2;
+      background: rgba(10, 8, 4, 0.82);
+      border: 1px solid rgba(201, 168, 76, 0.4);
+      border-radius: 3px;
+      padding: 2px 7px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      line-height: 1.6;
+      backdrop-filter: blur(4px);
+    }
+
+    .card-body {
+      padding: 10px 12px 12px;
+      position: relative;
+    }
+
+    .card-name {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--cream);
+      line-height: 1.3;
+      margin-bottom: 4px;
+      text-align: center;
+    }
+
+    .card-dates {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: 0.82rem;
+      color: var(--cream-dim);
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+
+    .card-era-dot {
+      display: block;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      margin: 7px auto 0;
+      opacity: 0.5;
+    }
+
+    /* Era color coding */
+    [data-era="early"]       .card-era-dot { background: #e8c87a; }
+    [data-era="patristic"]   .card-era-dot { background: #d4b068; }
+    [data-era="dark"]        .card-era-dot { background: #8a9cc0; }
+    [data-era="medieval"]    .card-era-dot { background: #a870b8; }
+    [data-era="renaissance"] .card-era-dot { background: #c87850; }
+    [data-era="modern"]      .card-era-dot { background: #70b890; }
+
+    /* ─── NO RESULTS ─── */
+    .no-results {
+      display: none;
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .no-results.visible {
+      display: block;
+    }
+
+    .no-results p {
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      color: rgba(201, 168, 76, 0.4);
+      letter-spacing: 0.08em;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      text-align: center;
+      padding: 40px 20px 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-rule {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold) 30%, var(--gold) 70%, transparent);
+      opacity: 0.2;
+      margin-bottom: 24px;
+    }
+
+    footer p {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: 0.9rem;
+      color: rgba(245, 240, 232, 0.3);
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── CARD CURSOR ─── */
+    .card { cursor: pointer; }
+
+    /* ─── MODAL OVERLAY ─── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(4, 4, 10, 0.88);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      animation: modalFadeIn 0.25s ease;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .modal {
+      position: relative;
+      background: #0d0f1a;
+      border: 1px solid rgba(201, 168, 76, 0.35);
+      border-top: 2px solid var(--gold);
+      border-radius: 6px;
+      max-width: 780px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.8), 0 0 60px rgba(201,168,76,0.1);
+      animation: modalSlideUp 0.3s cubic-bezier(0.25,0.46,0.45,0.94);
+      scrollbar-width: thin;
+      scrollbar-color: rgba(201,168,76,0.3) transparent;
+    }
+
+    @keyframes modalSlideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-inner {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      min-height: 380px;
+    }
+
+    .modal-portrait {
+      position: relative;
+      background: linear-gradient(160deg, #0d1020 0%, #12101a 100%);
+      overflow: hidden;
+      border-right: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .modal-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      filter: sepia(0.1) brightness(0.95) contrast(1.05);
+    }
+
+    .modal-portrait::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, transparent 60%, rgba(13,15,26,0.4));
+      pointer-events: none;
+    }
+
+    .modal-content {
+      padding: 32px 36px 32px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .modal-number {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      opacity: 0.8;
+    }
+
+    .modal-name {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.3rem, 3vw, 1.9rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 60%, #a07830 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .modal-dates {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--cream-dim);
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .modal-era-label {
+      display: inline-block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px;
+      border: 1px solid rgba(201,168,76,0.3);
+      color: var(--gold);
+      background: rgba(201,168,76,0.07);
+      margin-bottom: 20px;
+      margin-top: 6px;
+    }
+
+    .modal-divider {
+      height: 1px;
+      background: linear-gradient(90deg, rgba(201,168,76,0.4), rgba(201,168,76,0.1), transparent);
+      margin-bottom: 20px;
+    }
+
+    .modal-bio {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: rgba(245, 240, 232, 0.82);
+      flex: 1;
+    }
+
+    .modal-bio p { margin-bottom: 0.9em; }
+    .modal-bio p:last-child { margin-bottom: 0; }
+
+    .modal-bio-loading {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: rgba(201,168,76,0.45);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-bio-loading::before {
+      content: '';
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 1.5px solid rgba(201,168,76,0.3);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .modal-vatican-link {
+      margin-top: 20px;
+      font-family: 'EB Garamond', serif;
+      font-size: 0.88rem;
+    }
+
+    .modal-vatican-link a {
+      color: rgba(201,168,76,0.6);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .modal-vatican-link a:hover {
+      color: var(--gold-light);
+      border-bottom-color: rgba(201,168,76,0.5);
+    }
+
+    /* Navigation arrows */
+    .modal-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-top: 1px solid rgba(201,168,76,0.12);
+      background: rgba(10,8,4,0.3);
+    }
+
+    .modal-nav-btn {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(201,168,76,0.55);
+      background: none;
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 3px;
+      padding: 7px 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-nav-btn:hover:not(:disabled) {
+      color: var(--gold-light);
+      border-color: rgba(201,168,76,0.5);
+      background: rgba(201,168,76,0.06);
+    }
+
+    .modal-nav-btn:disabled {
+      opacity: 0.2;
+      cursor: default;
+    }
+
+    .modal-nav-center {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: 0.88rem;
+      color: rgba(245,240,232,0.3);
+    }
+
+    /* Close button */
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 30px;
+      height: 30px;
+      background: rgba(10,8,4,0.7);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 50%;
+      color: rgba(201,168,76,0.6);
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      z-index: 10;
+    }
+
+    .modal-close:hover {
+      background: rgba(201,168,76,0.12);
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 600px) {
+      .wrapper { padding: 0 12px 60px; }
+      header { padding: 40px 12px 32px; }
+      .era-btn { font-size: 0.62rem; padding: 6px 11px; }
+      .modal-inner { grid-template-columns: 1fr; }
+      .modal-portrait { height: 260px; border-right: none; border-bottom: 1px solid rgba(201,168,76,0.15); }
+      .modal-content { padding: 20px; }
+    }
+
+    @media (min-width: 900px) {
+      .controls { flex-direction: row; justify-content: space-between; align-items: flex-start; }
+      .era-filters { justify-content: flex-end; max-width: calc(100% - 440px); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-ornament">
+      <div class="header-ornament-line"></div>
+      <svg width="28" height="36" viewBox="0 0 28 36" xmlns="http://www.w3.org/2000/svg">
+        <!-- Papal cross -->
+        <rect x="12.5" y="0" width="3" height="36" rx="1"/>
+        <rect x="5" y="7" width="18" height="3" rx="1"/>
+        <rect x="7" y="15" width="14" height="2.5" rx="1"/>
+        <rect x="9" y="22" width="10" height="2.5" rx="1"/>
+      </svg>
+      <div class="header-ornament-line"></div>
+    </div>
+    <h1>Popes of the Catholic Church</h1>
+    <p class="subtitle">267 Successors of Saint Peter &mdash; from the Apostolic Age to the Present Day</p>
+    <div class="header-rule">
+      <span></span>
+      <div class="header-rule-dot"></div>
+      <span></span>
+    </div>
+  </header>
+
+  <!-- CONTROLS -->
+  <div class="controls">
+    <div class="search-wrap">
+      <svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10.5 9.5l4 4-1 1-4-4A5.5 5.5 0 1 1 10.5 9.5zm-4 .5a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/>
+      </svg>
+      <input type="search" id="search" placeholder="Search by name…" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="era-filters" id="eraFilters">
+      <button class="era-btn active" data-era="all">All Popes</button>
+      <button class="era-btn" data-era="early">Apostolic Age</button>
+      <button class="era-btn" data-era="patristic">Patristic Era</button>
+      <button class="era-btn" data-era="dark">Early Medieval</button>
+      <button class="era-btn" data-era="medieval">High Medieval</button>
+      <button class="era-btn" data-era="renaissance">Renaissance</button>
+      <button class="era-btn" data-era="modern">Modern Era</button>
+    </div>
+  </div>
+
+  <!-- COUNT BAR -->
+  <div class="count-bar">
+    <p class="count-text">Showing <strong id="countShown">267</strong> of <strong>267</strong> popes</p>
+  </div>
+
+  <!-- GRID -->
+  <div class="grid" id="grid">
+    <div class="no-results" id="noResults">
+      <p>No popes found matching your search.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true">
+  <div class="modal" id="modal">
+    <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    <div class="modal-inner">
+      <div class="modal-portrait">
+        <img id="modalImg" src="" alt="">
+      </div>
+      <div class="modal-content">
+        <div class="modal-number" id="modalNumber"></div>
+        <div class="modal-name" id="modalName"></div>
+        <div class="modal-dates" id="modalDates"></div>
+        <span class="modal-era-label" id="modalEra"></span>
+        <div class="modal-divider"></div>
+        <div class="modal-bio" id="modalBio">
+          <div class="modal-bio-loading">Loading biography…</div>
+        </div>
+        <div class="modal-vatican-link" id="modalLink"></div>
+      </div>
+    </div>
+    <div class="modal-nav">
+      <button class="modal-nav-btn" id="modalPrev">← Previous</button>
+      <span class="modal-nav-center" id="modalNavLabel"></span>
+      <button class="modal-nav-btn" id="modalNext">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-rule"></div>
+  <p>In Nomine Patris et Filii et Spiritus Sancti &mdash; The Unbroken Line of Peter</p>
+</footer>
+
+<script>
+const PLACEHOLDER = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 240' width='200' height='240'%3E%3Crect width='200' height='240' fill='%230d1117'/%3E%3Crect x='8' y='8' width='184' height='224' fill='none' stroke='%23c9a84c' stroke-width='1' opacity='0.4'/%3E%3Crect x='12' y='12' width='176' height='216' fill='none' stroke='%23c9a84c' stroke-width='0.5' opacity='0.2'/%3E%3Cellipse cx='100' cy='130' rx='42' ry='55' fill='%23c9a84c' opacity='0.15'/%3E%3Cellipse cx='100' cy='130' rx='42' ry='55' fill='none' stroke='%23c9a84c' stroke-width='1.5' opacity='0.6'/%3E%3Crect x='72' y='88' width='56' height='14' rx='3' fill='%23c9a84c' opacity='0.5'/%3E%3Crect x='68' y='106' width='64' height='14' rx='3' fill='%23c9a84c' opacity='0.5'/%3E%3Crect x='64' y='124' width='72' height='14' rx='3' fill='%23c9a84c' opacity='0.5'/%3E%3Crect x='97' y='58' width='6' height='24' rx='1' fill='%23c9a84c' opacity='0.8'/%3E%3Crect x='88' y='65' width='24' height='6' rx='1' fill='%23c9a84c' opacity='0.8'/%3E%3Cpath d='M68 178 Q55 195 60 210' stroke='%23c9a84c' stroke-width='2' fill='none' opacity='0.4'/%3E%3Cpath d='M132 178 Q145 195 140 210' stroke='%23c9a84c' stroke-width='2' fill='none' opacity='0.4'/%3E%3C/svg%3E";
+
+const V = "https://www.vatican.va/content/dam/vatican/Holy%20Father/";
+const popes = [
+  {n:1, name:"Peter", dates:"c. 30–64/68 AD", era:"early", img:V+"01_s_pietro.png"},
+  {n:2, name:"Linus", dates:"68–79", era:"early", img:V+"02_s_lino.png"},
+  {n:3, name:"Anacletus", dates:"80–92", era:"early", img:V+"03_s_anacleto.png"},
+  {n:4, name:"Clement I", dates:"92–99", era:"early", img:V+"04_s_clemente.png"},
+  {n:5, name:"Evaristus", dates:"99–108", era:"early", img:V+"05_s_evaristo.png"},
+  {n:6, name:"Alexander I", dates:"108–116", era:"early", img:V+"06_s_alessandro_I.png"},
+  {n:7, name:"Sixtus I", dates:"117–128", era:"early", img:V+"07_s_sisto_I.png"},
+  {n:8, name:"Telesphorus", dates:"128–138", era:"early", img:V+"08_s_telesforo.png"},
+  {n:9, name:"Hyginus", dates:"138–142", era:"early", img:V+"09_s_igino.png"},
+  {n:10, name:"Pius I", dates:"142–157", era:"early", img:V+"10_s_pio_I.png"},
+  {n:11, name:"Anicetus", dates:"157–168", era:"early", img:V+"11_s_aniceto.png"},
+  {n:12, name:"Soter", dates:"168–177", era:"early", img:V+"12_s_sotero.png"},
+  {n:13, name:"Eleutherius", dates:"177–193", era:"early", img:V+"13_s_eleuterio.png"},
+  {n:14, name:"Victor I", dates:"189–199", era:"early", img:V+"14_s_vittore_I.png"},
+  {n:15, name:"Zephyrinus", dates:"198–217", era:"patristic", img:V+"15_s_zefirino.png"},
+  {n:16, name:"Callixtus I", dates:"217–222", era:"patristic", img:V+"16_s_callisto_I.png"},
+  {n:17, name:"Urban I", dates:"222–230", era:"patristic", img:V+"17_s_urbano_I.png"},
+  {n:18, name:"Pontian", dates:"230–235", era:"patristic", img:V+"18_s_ponziano.png"},
+  {n:19, name:"Anterus", dates:"235–236", era:"patristic", img:V+"19_s_antero.png"},
+  {n:20, name:"Fabian", dates:"236–250", era:"patristic", img:V+"20_s_fabiano.png"},
+  {n:21, name:"Cornelius", dates:"251–253", era:"patristic", img:V+"21_s_cornelio.png"},
+  {n:22, name:"Lucius I", dates:"253–254", era:"patristic", img:V+"22_s_lucio_I.png"},
+  {n:23, name:"Stephen I", dates:"254–257", era:"patristic", img:V+"23_s_stefano_I.png"},
+  {n:24, name:"Sixtus II", dates:"257–258", era:"patristic", img:V+"24_s_sisto_II.png"},
+  {n:25, name:"Dionysius", dates:"259–268", era:"patristic", img:V+"25_s_dionisio.png"},
+  {n:26, name:"Felix I", dates:"269–274", era:"patristic", img:V+"26_s_felice_I.png"},
+  {n:27, name:"Eutychian", dates:"275–283", era:"patristic", img:V+"27_s_eutichiano.png"},
+  {n:28, name:"Caius", dates:"283–296", era:"patristic", img:V+"28_s_caio.png"},
+  {n:29, name:"Marcellinus", dates:"296–304", era:"patristic", img:V+"29_s_marcellino.png"},
+  {n:30, name:"Marcellus I", dates:"306–308", era:"patristic", img:V+"30_s_marcello.png"},
+  {n:31, name:"Eusebius", dates:"309", era:"patristic", img:V+"31_s_eusebio.png"},
+  {n:32, name:"Miltiades", dates:"311–314", era:"patristic", img:V+"32_s_milziade.png"},
+  {n:33, name:"Sylvester I", dates:"314–335", era:"patristic", img:V+"33_s_silvestro_I.png"},
+  {n:34, name:"Mark", dates:"336", era:"patristic", img:V+"34_s_marco.png"},
+  {n:35, name:"Julius I", dates:"337–352", era:"patristic", img:V+"35_s_giulio_I.png"},
+  {n:36, name:"Liberius", dates:"352–366", era:"patristic", img:V+"36_liberio.png"},
+  {n:37, name:"Damasus I", dates:"366–384", era:"patristic", img:V+"37_s_damaso_I.png"},
+  {n:38, name:"Siricius", dates:"384–399", era:"patristic", img:V+"38_s_siricio.png"},
+  {n:39, name:"Anastasius I", dates:"399–401", era:"patristic", img:V+"39_s_anastasio_I.png"},
+  {n:40, name:"Innocent I", dates:"401–417", era:"patristic", img:V+"40_s_innocenzo_I.png"},
+  {n:41, name:"Zosimus", dates:"417–418", era:"patristic", img:V+"41_s_zosimo.png"},
+  {n:42, name:"Boniface I", dates:"418–422", era:"patristic", img:V+"42_s_bonifacio_I.png"},
+  {n:43, name:"Celestine I", dates:"422–432", era:"patristic", img:V+"43_s_celestino_I.png"},
+  {n:44, name:"Sixtus III", dates:"432–440", era:"patristic", img:V+"44_s_sisto_III.png"},
+  {n:45, name:"Leo I", dates:"440–461", era:"patristic", img:V+"45_s_leone_I.png"},
+  {n:46, name:"Hilarius", dates:"461–468", era:"patristic", img:V+"46_s_ilaro.png"},
+  {n:47, name:"Simplicius", dates:"468–483", era:"patristic", img:V+"47_s_simplicio.png"},
+  {n:48, name:"Felix III", dates:"483–492", era:"patristic", img:V+"48_s_felice_III.png"},
+  {n:49, name:"Gelasius I", dates:"492–496", era:"patristic", img:V+"49_s_gelasio_I.png"},
+  {n:50, name:"Anastasius II", dates:"496–498", era:"patristic", img:V+"50_anastasio_II.png"},
+  {n:51, name:"Symmachus", dates:"498–514", era:"patristic", img:V+"51_s_simmaco.png"},
+  {n:52, name:"Hormisdas", dates:"514–523", era:"patristic", img:V+"52_s_ormisda.png"},
+  {n:53, name:"John I", dates:"523–526", era:"patristic", img:V+"53_s_giovanni_I.png"},
+  {n:54, name:"Felix IV", dates:"526–530", era:"patristic", img:V+"54_s_felice_IV.png"},
+  {n:55, name:"Boniface II", dates:"530–532", era:"patristic", img:V+"55_bonifacio_II.png"},
+  {n:56, name:"John II", dates:"533–535", era:"patristic", img:V+"56_giovanni_II.png"},
+  {n:57, name:"Agapetus I", dates:"535–536", era:"patristic", img:V+"57_s_agapito_I.png"},
+  {n:58, name:"Silverius", dates:"536–537", era:"patristic", img:V+"58_s_silverio.png"},
+  {n:59, name:"Vigilius", dates:"537–555", era:"patristic", img:V+"59_vigilio.png"},
+  {n:60, name:"Pelagius I", dates:"556–561", era:"patristic", img:V+"60_pelagio_I.png"},
+  {n:61, name:"John III", dates:"561–574", era:"patristic", img:V+"61_giovanni_III.png"},
+  {n:62, name:"Benedict I", dates:"575–579", era:"patristic", img:V+"62_benedetto_I.png"},
+  {n:63, name:"Pelagius II", dates:"579–590", era:"patristic", img:V+"63_pelagio_II.png"},
+  {n:64, name:"Gregory I", dates:"590–604", era:"dark", img:V+"64_gregorio_I.png"},
+  {n:65, name:"Sabinian", dates:"604–606", era:"dark", img:V+"65_sabiniano.png"},
+  {n:66, name:"Boniface III", dates:"607", era:"dark", img:V+"66_bonifacio_III.png"},
+  {n:67, name:"Boniface IV", dates:"608–615", era:"dark", img:V+"67_s_bonifacio_IV.png"},
+  {n:68, name:"Adeodatus I", dates:"615–618", era:"dark", img:V+"68_s_adeodato_I.png"},
+  {n:69, name:"Boniface V", dates:"619–625", era:"dark", img:V+"69_bonifacio_V.png"},
+  {n:70, name:"Honorius I", dates:"625–638", era:"dark", img:V+"70_onorio_I.png"},
+  {n:71, name:"Severinus", dates:"640", era:"dark", img:V+"71_severino.png"},
+  {n:72, name:"John IV", dates:"640–642", era:"dark", img:V+"72_giovanni_IV.png"},
+  {n:73, name:"Theodore I", dates:"642–649", era:"dark", img:V+"73_teodoro_I.png"},
+  {n:74, name:"Martin I", dates:"649–655", era:"dark", img:V+"74_martino_I.png"},
+  {n:75, name:"Eugene I", dates:"654–657", era:"dark", img:V+"75_eugenio_I.png"},
+  {n:76, name:"Vitalian", dates:"657–672", era:"dark", img:V+"76_s_vitaliano.png"},
+  {n:77, name:"Adeodatus II", dates:"672–676", era:"dark", img:V+"77_adeodato_II.png"},
+  {n:78, name:"Donus", dates:"676–678", era:"dark", img:V+"78_dono.png"},
+  {n:79, name:"Agatho", dates:"678–681", era:"dark", img:V+"79_s_agatone.png"},
+  {n:80, name:"Leo II", dates:"682–683", era:"dark", img:V+"80_s_leone_II.png"},
+  {n:81, name:"Benedict II", dates:"684–685", era:"dark", img:V+"81_s_benedetto_II.png"},
+  {n:82, name:"John V", dates:"685–686", era:"dark", img:V+"82_giovanni_V.png"},
+  {n:83, name:"Conon", dates:"686–687", era:"dark", img:V+"83_conone.png"},
+  {n:84, name:"Sergius I", dates:"687–701", era:"dark", img:V+"84_s_sergio_I.png"},
+  {n:85, name:"John VI", dates:"701–705", era:"dark", img:V+"85_giovanni_VI.png"},
+  {n:86, name:"John VII", dates:"705–707", era:"dark", img:V+"86_giovanni_VII.png"},
+  {n:87, name:"Sisinnius", dates:"708", era:"dark", img:V+"87_sisinnio.png"},
+  {n:88, name:"Constantine", dates:"708–715", era:"dark", img:V+"88_costantino.png"},
+  {n:89, name:"Gregory II", dates:"715–731", era:"dark", img:V+"89_s_gregorio_II.png"},
+  {n:90, name:"Gregory III", dates:"731–741", era:"dark", img:V+"90_s_gregorio_III.png"},
+  {n:91, name:"Zachary", dates:"741–752", era:"dark", img:V+"91_s_zaccaria.png"},
+  {n:92, name:"Stephen II", dates:"752–757", era:"dark", img:V+"92_stefano_II.png"},
+  {n:93, name:"Paul I", dates:"757–768", era:"dark", img:V+"93_paolo_I.png"},
+  {n:94, name:"Stephen III", dates:"768–772", era:"dark", img:V+"94_stefano_III.png"},
+  {n:95, name:"Adrian I", dates:"772–795", era:"dark", img:V+"95_adriano_I.png"},
+  {n:96, name:"Leo III", dates:"795–816", era:"dark", img:V+"96_s_leone_III.png"},
+  {n:97, name:"Stephen IV", dates:"816–817", era:"dark", img:V+"97_stefano_IV.png"},
+  {n:98, name:"Paschal I", dates:"817–824", era:"dark", img:V+"98_s_pasquale_I.png"},
+  {n:99, name:"Eugene II", dates:"824–827", era:"dark", img:V+"99_eugenio_II.png"},
+  {n:100, name:"Valentine", dates:"827", era:"dark", img:V+"100_valentino.png"},
+  {n:101, name:"Gregory IV", dates:"827–844", era:"dark", img:V+"101_gregorio_IV.png"},
+  {n:102, name:"Sergius II", dates:"844–847", era:"dark", img:V+"102_sergio_II.png"},
+  {n:103, name:"Leo IV", dates:"847–855", era:"dark", img:V+"103_s_leone_IV.png"},
+  {n:104, name:"Benedict III", dates:"855–858", era:"dark", img:V+"104_benedetto_III.png"},
+  {n:105, name:"Nicholas I", dates:"858–867", era:"dark", img:V+"105_s_niccolo_I.png"},
+  {n:106, name:"Adrian II", dates:"867–872", era:"dark", img:V+"106_adriano_II.png"},
+  {n:107, name:"John VIII", dates:"872–882", era:"dark", img:V+"107_giovanni_VIII.png"},
+  {n:108, name:"Marinus I", dates:"882–884", era:"dark", img:V+"108_marino_I.png"},
+  {n:109, name:"Adrian III", dates:"884–885", era:"dark", img:V+"109_s_adriano_III.png"},
+  {n:110, name:"Stephen V", dates:"885–891", era:"dark", img:V+"110_stefano_V.png"},
+  {n:111, name:"Formosus", dates:"891–896", era:"dark", img:V+"111_formoso.png"},
+  {n:112, name:"Boniface VI", dates:"896", era:"dark", img:V+"112_bonifacio_VI.png"},
+  {n:113, name:"Stephen VI", dates:"896–897", era:"dark", img:V+"113_stefano_VI.png"},
+  {n:114, name:"Romanus", dates:"897", era:"dark", img:V+"114_romano.png"},
+  {n:115, name:"Theodore II", dates:"897", era:"dark", img:V+"115_teodoro_II.png"},
+  {n:116, name:"John IX", dates:"898–900", era:"dark", img:V+"116_giovanni_IX.png"},
+  {n:117, name:"Benedict IV", dates:"900–903", era:"dark", img:V+"117_benedetto_IV.png"},
+  {n:118, name:"Leo V", dates:"903", era:"dark", img:V+"118_leone_V.png"},
+  {n:119, name:"Sergius III", dates:"904–911", era:"dark", img:V+"119_sergio_III.png"},
+  {n:120, name:"Anastasius III", dates:"911–913", era:"dark", img:V+"120_anastasio_III.png"},
+  {n:121, name:"Lando", dates:"913–914", era:"dark", img:V+"121_landone.png"},
+  {n:122, name:"John X", dates:"914–928", era:"dark", img:V+"122_giovanni_X.png"},
+  {n:123, name:"Leo VI", dates:"928", era:"dark", img:V+"123_leone_VI.png"},
+  {n:124, name:"Stephen VII", dates:"929–931", era:"dark", img:V+"124_stefano_VII.png"},
+  {n:125, name:"John XI", dates:"931–936", era:"dark", img:V+"125_giovanni_XI.png"},
+  {n:126, name:"Leo VII", dates:"936–939", era:"dark", img:V+"126_leone_VII.png"},
+  {n:127, name:"Stephen VIII", dates:"939–942", era:"dark", img:V+"127_stefano_VIII.png"},
+  {n:128, name:"Marinus II", dates:"942–946", era:"dark", img:V+"128_marino_II.png"},
+  {n:129, name:"Agapetus II", dates:"946–955", era:"dark", img:V+"129_agapito_II.png"},
+  {n:130, name:"John XII", dates:"955–964", era:"dark", img:V+"130_giovanni_XII.png"},
+  {n:131, name:"Leo VIII", dates:"963–965", era:"dark", img:V+"131_leone_VIII.png"},
+  {n:132, name:"Benedict V", dates:"964–965", era:"dark", img:V+"132_benedetto_V.png"},
+  {n:133, name:"John XIII", dates:"965–972", era:"dark", img:V+"133_giovanni_XIII.png"},
+  {n:134, name:"Benedict VI", dates:"973–974", era:"dark", img:V+"134_benedetto_VI.png"},
+  {n:135, name:"Benedict VII", dates:"974–983", era:"dark", img:V+"135_benedetto_VII.png"},
+  {n:136, name:"John XIV", dates:"983–984", era:"dark", img:V+"136_giovanni_XIV.png"},
+  {n:137, name:"John XV", dates:"985–996", era:"dark", img:V+"137_giovanni_XV.png"},
+  {n:138, name:"Gregory V", dates:"996–999", era:"dark", img:V+"138_gregorio_V.png"},
+  {n:139, name:"Sylvester II", dates:"999–1003", era:"dark", img:V+"139_silvestro_II.png"},
+  {n:140, name:"John XVII", dates:"1003", era:"medieval", img:V+"140_giovanni_XVII.png"},
+  {n:141, name:"John XVIII", dates:"1003–1009", era:"medieval", img:V+"141_giovanni_XVIII.png"},
+  {n:142, name:"Sergius IV", dates:"1009–1012", era:"medieval", img:V+"142_sergio_IV.png"},
+  {n:143, name:"Benedict VIII", dates:"1012–1024", era:"medieval", img:V+"143_benedetto_VIII.png"},
+  {n:144, name:"John XIX", dates:"1024–1032", era:"medieval", img:V+"144_giovanni_XIX.png"},
+  {n:145, name:"Benedict IX", dates:"1032–1044", era:"medieval", img:V+"145_benedetto_IX.png"},
+  {n:146, name:"Sylvester III", dates:"1045", era:"medieval", img:V+"146_silvestro_III.png"},
+  {n:147, name:"Benedict IX", dates:"1045 (2nd)", era:"medieval", img:V+"145_benedetto_IX.png"},
+  {n:148, name:"Gregory VI", dates:"1045–1046", era:"medieval", img:V+"148_gregorio_VI.png"},
+  {n:149, name:"Clement II", dates:"1046–1047", era:"medieval", img:V+"149_clemente_II.png"},
+  {n:150, name:"Benedict IX", dates:"1047–1048 (3rd)", era:"medieval", img:V+"145_benedetto_IX.png"},
+  {n:151, name:"Damasus II", dates:"1048", era:"medieval", img:V+"151_damaso_II.png"},
+  {n:152, name:"Leo IX", dates:"1049–1054", era:"medieval", img:V+"152_s_leone_IX.png"},
+  {n:153, name:"Victor II", dates:"1055–1057", era:"medieval", img:V+"153_vittore_II.png"},
+  {n:154, name:"Stephen IX", dates:"1057–1058", era:"medieval", img:V+"154_stefano_IX.png"},
+  {n:155, name:"Nicholas II", dates:"1058–1061", era:"medieval", img:V+"155_niccolo_II.png"},
+  {n:156, name:"Alexander II", dates:"1061–1073", era:"medieval", img:V+"156_alessandro_II.png"},
+  {n:157, name:"Gregory VII", dates:"1073–1085", era:"medieval", img:V+"157_s_gregorio_VII.png"},
+  {n:158, name:"Victor III", dates:"1086–1087", era:"medieval", img:V+"158_b_vittore_III.png"},
+  {n:159, name:"Urban II", dates:"1088–1099", era:"medieval", img:V+"159_b_urbano_II.png"},
+  {n:160, name:"Paschal II", dates:"1099–1118", era:"medieval", img:V+"160_pasquale_II.png"},
+  {n:161, name:"Gelasius II", dates:"1118–1119", era:"medieval", img:V+"161_gelasio_II.png"},
+  {n:162, name:"Callixtus II", dates:"1119–1124", era:"medieval", img:V+"162_callisto_II.png"},
+  {n:163, name:"Honorius II", dates:"1124–1130", era:"medieval", img:V+"163_onorio_II.png"},
+  {n:164, name:"Innocent II", dates:"1130–1143", era:"medieval", img:V+"164_innocenzo_II.png"},
+  {n:165, name:"Celestine II", dates:"1143–1144", era:"medieval", img:V+"165_celestino_II.png"},
+  {n:166, name:"Lucius II", dates:"1144–1145", era:"medieval", img:V+"166_lucio_II.png"},
+  {n:167, name:"Eugene III", dates:"1145–1153", era:"medieval", img:V+"167_b_eugenio_III.png"},
+  {n:168, name:"Anastasius IV", dates:"1153–1154", era:"medieval", img:V+"168_anastasio_IV.png"},
+  {n:169, name:"Adrian IV", dates:"1154–1159", era:"medieval", img:V+"169_adriano_IV.png"},
+  {n:170, name:"Alexander III", dates:"1159–1181", era:"medieval", img:V+"170_alessandro_III.png"},
+  {n:171, name:"Lucius III", dates:"1181–1185", era:"medieval", img:V+"171_lucio_III.png"},
+  {n:172, name:"Urban III", dates:"1185–1187", era:"medieval", img:V+"172_urbano_III.png"},
+  {n:173, name:"Gregory VIII", dates:"1187", era:"medieval", img:V+"173_gregorio_VIII.png"},
+  {n:174, name:"Clement III", dates:"1187–1191", era:"medieval", img:V+"174_clemente_III.png"},
+  {n:175, name:"Celestine III", dates:"1191–1198", era:"medieval", img:V+"175_celestino_III.png"},
+  {n:176, name:"Innocent III", dates:"1198–1216", era:"medieval", img:V+"176_innocenzo_III.png"},
+  {n:177, name:"Honorius III", dates:"1216–1227", era:"medieval", img:V+"177_onorio_III.png"},
+  {n:178, name:"Gregory IX", dates:"1227–1241", era:"medieval", img:V+"178_gregorio_IX.png"},
+  {n:179, name:"Celestine IV", dates:"1241", era:"medieval", img:V+"179_celestino_IV.png"},
+  {n:180, name:"Innocent IV", dates:"1243–1254", era:"medieval", img:V+"180_innocenzo_IV.png"},
+  {n:181, name:"Alexander IV", dates:"1254–1261", era:"medieval", img:V+"181_alessandro_IV.png"},
+  {n:182, name:"Urban IV", dates:"1261–1264", era:"medieval", img:V+"182_urbano_IV.png"},
+  {n:183, name:"Clement IV", dates:"1265–1268", era:"medieval", img:V+"183_clemente_IV.png"},
+  {n:184, name:"Gregory X", dates:"1271–1276", era:"medieval", img:V+"184_gregorio_X.png"},
+  {n:185, name:"Innocent V", dates:"1276", era:"medieval", img:V+"185_innocenzo_V.png"},
+  {n:186, name:"Adrian V", dates:"1276", era:"medieval", img:V+"186_adriano_V.png"},
+  {n:187, name:"John XXI", dates:"1276–1277", era:"medieval", img:V+"187_giovanni_XXI.png"},
+  {n:188, name:"Nicholas III", dates:"1277–1280", era:"medieval", img:V+"188_niccolo_III.png"},
+  {n:189, name:"Martin IV", dates:"1281–1285", era:"medieval", img:V+"189_martino_IV.png"},
+  {n:190, name:"Honorius IV", dates:"1285–1287", era:"medieval", img:V+"190_onorio_IV.png"},
+  {n:191, name:"Nicholas IV", dates:"1288–1292", era:"medieval", img:V+"191_niccolo_IV.png"},
+  {n:192, name:"Celestine V", dates:"1294", era:"medieval", img:V+"192_s_celestino_V.png"},
+  {n:193, name:"Boniface VIII", dates:"1294–1303", era:"medieval", img:V+"193_bonifacio_VIII.png"},
+  {n:194, name:"Benedict XI", dates:"1303–1304", era:"medieval", img:V+"194_b_benedetto_XI.png"},
+  {n:195, name:"Clement V", dates:"1305–1314", era:"renaissance", img:V+"195_clemente_V.png"},
+  {n:196, name:"John XXII", dates:"1316–1334", era:"renaissance", img:V+"196_giovanni_XXII.png"},
+  {n:197, name:"Benedict XII", dates:"1334–1342", era:"renaissance", img:V+"197_benedetto_XII.png"},
+  {n:198, name:"Clement VI", dates:"1342–1352", era:"renaissance", img:V+"198_clemente_VI.png"},
+  {n:199, name:"Innocent VI", dates:"1352–1362", era:"renaissance", img:V+"199_innocenzo_VI.png"},
+  {n:200, name:"Urban V", dates:"1362–1370", era:"renaissance", img:V+"200_b_urbano_V.png"},
+  {n:201, name:"Gregory XI", dates:"1370–1378", era:"renaissance", img:V+"201_gregorio_XI.png"},
+  {n:202, name:"Urban VI", dates:"1378–1389", era:"renaissance", img:V+"202_urbano_VI.png"},
+  {n:203, name:"Boniface IX", dates:"1389–1404", era:"renaissance", img:V+"203_bonifacio_IX.png"},
+  {n:204, name:"Innocent VII", dates:"1404–1406", era:"renaissance", img:V+"204_innocenzo_VII.png"},
+  {n:205, name:"Gregory XII", dates:"1406–1415", era:"renaissance", img:V+"205_gregorio_XII.png"},
+  {n:206, name:"Martin V", dates:"1417–1431", era:"renaissance", img:V+"206_martino_V.png"},
+  {n:207, name:"Eugene IV", dates:"1431–1447", era:"renaissance", img:V+"207_eugenio_IV.png"},
+  {n:208, name:"Nicholas V", dates:"1447–1455", era:"renaissance", img:V+"208_niccolo_V.png"},
+  {n:209, name:"Callixtus III", dates:"1455–1458", era:"renaissance", img:V+"209_callisto_III.png"},
+  {n:210, name:"Pius II", dates:"1458–1464", era:"renaissance", img:V+"210_pio_II.png"},
+  {n:211, name:"Paul II", dates:"1464–1471", era:"renaissance", img:V+"211_paolo_II.png"},
+  {n:212, name:"Sixtus IV", dates:"1471–1484", era:"renaissance", img:V+"212_sisto_IV.png"},
+  {n:213, name:"Innocent VIII", dates:"1484–1492", era:"renaissance", img:V+"213_innocenzo_VIII.png"},
+  {n:214, name:"Alexander VI", dates:"1492–1503", era:"renaissance", img:V+"214_alessandro_VI.png"},
+  {n:215, name:"Pius III", dates:"1503", era:"renaissance", img:V+"216_pio_III.png"},
+  {n:216, name:"Julius II", dates:"1503–1513", era:"renaissance", img:V+"215_giulio_II.png"},
+  {n:217, name:"Leo X", dates:"1513–1521", era:"renaissance", img:V+"217_leone_X.png"},
+  {n:218, name:"Adrian VI", dates:"1522–1523", era:"renaissance", img:V+"218_adriano_VI.png"},
+  {n:219, name:"Clement VII", dates:"1523–1534", era:"renaissance", img:V+"219_clemente_VII.png"},
+  {n:220, name:"Paul III", dates:"1534–1549", era:"renaissance", img:V+"220_paolo_III.png"},
+  {n:221, name:"Julius III", dates:"1550–1555", era:"renaissance", img:V+"221_giulio_III.png"},
+  {n:222, name:"Marcellus II", dates:"1555", era:"renaissance", img:V+"222_marcello_II.png"},
+  {n:223, name:"Paul IV", dates:"1555–1559", era:"renaissance", img:V+"223_paolo_IV.png"},
+  {n:224, name:"Pius IV", dates:"1559–1565", era:"renaissance", img:V+"224_pio_IV.png"},
+  {n:225, name:"Pius V", dates:"1566–1572", era:"renaissance", img:V+"225_s_pio_V.png"},
+  {n:226, name:"Gregory XIII", dates:"1572–1585", era:"renaissance", img:V+"226_gregorio_XIII.png"},
+  {n:227, name:"Sixtus V", dates:"1585–1590", era:"renaissance", img:V+"227_sisto_V.png"},
+  {n:228, name:"Urban VII", dates:"1590", era:"renaissance", img:V+"228_urbano_VII.png"},
+  {n:229, name:"Gregory XIV", dates:"1590–1591", era:"renaissance", img:V+"229_gregorio_XIV.png"},
+  {n:230, name:"Innocent IX", dates:"1591", era:"renaissance", img:V+"230_innocenzo_IX.png"},
+  {n:231, name:"Clement VIII", dates:"1592–1605", era:"modern", img:V+"231_clemente_VIII.png"},
+  {n:232, name:"Leo XI", dates:"1605", era:"modern", img:V+"232_leone_XI.png"},
+  {n:233, name:"Paul V", dates:"1605–1621", era:"modern", img:V+"233_paolo_V.png"},
+  {n:234, name:"Gregory XV", dates:"1621–1623", era:"modern", img:V+"234_gregorio_XV.png"},
+  {n:235, name:"Urban VIII", dates:"1623–1644", era:"modern", img:V+"235_urbano_VIII.png"},
+  {n:236, name:"Innocent X", dates:"1644–1655", era:"modern", img:V+"236_innocenzo_X.png"},
+  {n:237, name:"Alexander VII", dates:"1655–1667", era:"modern", img:V+"237_alessandro_VII.png"},
+  {n:238, name:"Clement IX", dates:"1667–1669", era:"modern", img:V+"238_clemente_IX.png"},
+  {n:239, name:"Clement X", dates:"1670–1676", era:"modern", img:V+"239_clemente_X.png"},
+  {n:240, name:"Innocent XI", dates:"1676–1689", era:"modern", img:V+"240_b_innocenzo_XI.png"},
+  {n:241, name:"Alexander VIII", dates:"1689–1691", era:"modern", img:V+"241_alessandro_VIII.png"},
+  {n:242, name:"Innocent XII", dates:"1691–1700", era:"modern", img:V+"242_innocenzo_XII.png"},
+  {n:243, name:"Clement XI", dates:"1700–1721", era:"modern", img:V+"243_clemente_XI.png"},
+  {n:244, name:"Innocent XIII", dates:"1721–1724", era:"modern", img:V+"244_innocenzo_XIII.png"},
+  {n:245, name:"Benedict XIII", dates:"1724–1730", era:"modern", img:V+"245_benedetto_XIII.png"},
+  {n:246, name:"Clement XII", dates:"1730–1740", era:"modern", img:V+"246_clemente_XII.png"},
+  {n:247, name:"Benedict XIV", dates:"1740–1758", era:"modern", img:V+"247_benedetto_XIV.png"},
+  {n:248, name:"Clement XIII", dates:"1758–1769", era:"modern", img:V+"248_clemente_XIII.png"},
+  {n:249, name:"Clement XIV", dates:"1769–1774", era:"modern", img:V+"249_clemente_XIV.png"},
+  {n:250, name:"Pius VI", dates:"1775–1799", era:"modern", img:V+"250_pio_VI.png"},
+  {n:251, name:"Pius VII", dates:"1800–1823", era:"modern", img:V+"251_pio_VII.png"},
+  {n:252, name:"Leo XII", dates:"1823–1829", era:"modern", img:V+"252_leone_XII.png"},
+  {n:253, name:"Pius VIII", dates:"1829–1830", era:"modern", img:V+"253_pio_VIII.png"},
+  {n:254, name:"Gregory XVI", dates:"1831–1846", era:"modern", img:V+"254_gregorio_XVI.png"},
+  {n:255, name:"Pius IX", dates:"1846–1878", era:"modern", img:V+"255_b_pio_IX.png"},
+  {n:256, name:"Leo XIII", dates:"1878–1903", era:"modern", img:V+"256_leone_XIII.png"},
+  {n:257, name:"Pius X", dates:"1903–1914", era:"modern", img:V+"257_pio_X.png"},
+  {n:258, name:"Benedict XV", dates:"1914–1922", era:"modern", img:V+"258_benedetto_XV.png"},
+  {n:259, name:"Pius XI", dates:"1922–1939", era:"modern", img:V+"259_pio_XI.png"},
+  {n:260, name:"Pius XII", dates:"1939–1958", era:"modern", img:V+"260_pio_XII.png"},
+  {n:261, name:"John XXIII", dates:"1958–1963", era:"modern", img:V+"261_s_giovanni_XXIII.png"},
+  {n:262, name:"Paul VI", dates:"1963–1978", era:"modern", img:V+"262_paolo_VI.png"},
+  {n:263, name:"John Paul I", dates:"1978", era:"modern", img:V+"263_giovanni_paolo_I.png"},
+  {n:264, name:"John Paul II", dates:"1978–2005", era:"modern", img:V+"264_s_giovanni_paolo_II.png"},
+  {n:265, name:"Benedict XVI", dates:"2005–2013", era:"modern", img:V+"265_benedetto_XVI.png"},
+  {n:266, name:"Francis", dates:"2013–2025", era:"modern", img:V+"266_francesco.png"},
+  {n:267, name:"Leo XIV", dates:"2025–present", era:"modern", img:"https://www.vatican.va/etc/designs/vatican/library/clientlibs/themes/vatican-v2/images/leo-xiv.png"},
+];
+
+// ── State ──────────────────────────────────────────────────────────────────
+let currentEra = 'all';
+let currentSearch = '';
+let cardElements = [];
+
+// ── Build all cards once on load ───────────────────────────────────────────
+const grid = document.getElementById('grid');
+const noResults = document.getElementById('noResults');
+const countShown = document.getElementById('countShown');
+
+function buildCards() {
+  // Insert cards before the no-results sentinel
+  popes.forEach((pope, index) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.dataset.era = pope.era;
+    card.dataset.name = pope.name.toLowerCase();
+    card.dataset.index = index;
+
+    const imgSrc = pope.img || PLACEHOLDER;
+
+    card.innerHTML = `
+      <div class="card-img-wrap">
+        <img
+          src="${imgSrc}"
+          alt="Portrait of Pope ${pope.name}"
+          loading="lazy"
+          onerror="this.onerror=null;this.src='${PLACEHOLDER}'"
+        >
+        <span class="card-badge">#${pope.n}</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">${pope.name}</div>
+        <div class="card-dates">${pope.dates}</div>
+        <span class="card-era-dot"></span>
+      </div>
+    `;
+
+    grid.insertBefore(card, noResults);
+    cardElements.push(card);
+  });
+}
+
+// ── Filter + animate ───────────────────────────────────────────────────────
+function applyFilters() {
+  const query = currentSearch.trim().toLowerCase();
+  let shown = 0;
+
+  cardElements.forEach((card, i) => {
+    const matchEra = currentEra === 'all' || card.dataset.era === currentEra;
+    const matchSearch = !query || card.dataset.name.includes(query);
+    const visible = matchEra && matchSearch;
+
+    if (visible) {
+      shown++;
+      // Stagger the appear animation
+      const delay = Math.min(shown * 18, 400);
+      card.style.transitionDelay = `${delay}ms`;
+      // Force reflow to restart animation if needed
+      if (!card.classList.contains('visible')) {
+        card.classList.add('visible');
+      }
+      card.style.display = '';
+    } else {
+      card.style.transitionDelay = '0ms';
+      card.classList.remove('visible');
+      // Hide after transition
+      card.style.display = 'none';
+    }
+  });
+
+  countShown.textContent = shown;
+  noResults.classList.toggle('visible', shown === 0);
+}
+
+// Staggered initial reveal using IntersectionObserver for performance
+function revealOnLoad() {
+  // For initial load, stagger cards in batches
+  let delay = 0;
+  const batchSize = 12;
+
+  cardElements.forEach((card, i) => {
+    const batch = Math.floor(i / batchSize);
+    const posInBatch = i % batchSize;
+    delay = batch * 60 + posInBatch * 20;
+
+    setTimeout(() => {
+      card.classList.add('visible');
+    }, 900 + delay); // Start after header animation
+  });
+}
+
+// ── Era buttons ────────────────────────────────────────────────────────────
+document.getElementById('eraFilters').addEventListener('click', (e) => {
+  const btn = e.target.closest('.era-btn');
+  if (!btn) return;
+
+  document.querySelectorAll('.era-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentEra = btn.dataset.era;
+
+  // Hide all first, then show filtered
+  cardElements.forEach(card => {
+    card.style.transitionDelay = '0ms';
+    card.classList.remove('visible');
+  });
+
+  // Small pause to let fade-out begin, then filter
+  setTimeout(() => {
+    applyFilters();
+  }, 80);
+});
+
+// ── Search ─────────────────────────────────────────────────────────────────
+let searchTimeout;
+document.getElementById('search').addEventListener('input', (e) => {
+  clearTimeout(searchTimeout);
+  searchTimeout = setTimeout(() => {
+    currentSearch = e.target.value;
+
+    cardElements.forEach(card => {
+      card.style.transitionDelay = '0ms';
+      card.classList.remove('visible');
+    });
+
+    setTimeout(() => {
+      applyFilters();
+    }, 60);
+  }, 160);
+});
+
+// ── Modal ──────────────────────────────────────────────────────────────────
+const eraLabels = {
+  early:       'Apostolic Age',
+  patristic:   'Patristic Era',
+  dark:        'Early Medieval',
+  medieval:    'High Medieval',
+  renaissance: 'Renaissance',
+  modern:      'Modern Era'
+};
+
+// Vatican page URLs mapped by pope number
+const vaticanUrls = [
+  null, // 0 placeholder
+  'https://www.vatican.va/content/vatican/en/holy-father/san-pietro.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/papa-lino.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/anacleto-o-cleto.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/clemente.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/evaristo.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/alessandro-i.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/sisto-i.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/telesforo.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/igino.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/pio-i.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/aniceto.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/sotero.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/eleuterio.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/vittore-i.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/zefirino.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/callisto-i.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/urbano-i.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/ponziano.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/antero.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/fabiano.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/cornelio.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/lucio-i.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/stefano-i.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/sisto-ii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/dionisio.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/felice-i.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/eutichiano.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/caio.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/marcellino.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/marcello-i.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/eusebio.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/milziade-o-melchiade.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/silvestro-i.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/marco.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/giulio-i.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/liberio.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/damaso-i.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/siricio.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/anastasio-i.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/innocenzo-i.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/zosimo.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/bonifacio-i.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/celestino-i.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/sisto-iii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/leone-i--magno.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/ilario.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/simplicio.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/felice-iii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/gelasio-i.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/anastasio-ii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/simmaco.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/ormisda.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/giovanni-i.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/felice-iv.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/bonifacio-ii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/giovanni-ii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/agapito-i.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/silverio.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/vigilio.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/pelagio-i.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/giovanni-iii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/benedetto-i.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/pelagio-ii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/gregorio-i--magno.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/sabiniano.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/bonifacio-iii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/bonifacio-iv.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/deusdedit-o-adeodato-i.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/bonifacio-v.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/onorio-i.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/severino.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/giovanni-iv.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/teodoro-i.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/martino-i.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/eugenio-i.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/vitaliano.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/adeodato-ii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/dono.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/agatone.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/leone-ii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/benedetto-ii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/giovanni-v.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/conone.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/sergio-i.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/giovanni-vi.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/giovanni-vii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/sisinnio.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/costantino.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/gregorio-ii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/gregorio-iii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/zaccaria.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/stefano-ii--iii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/paolo-i0.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/stefano-iii--iv.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/adriano-i.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/leone-iii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/stefano-iv--v.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/pasquale-i.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/eugenio-ii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/valentino.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/gregorio-iv.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/sergio-ii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/leone-iv.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/benedetto-iii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/niccolo-il-grande.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/adriano-ii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/giovanni-viii0.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/marino-i.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/adriano-iii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/stefano-v--vi.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/formoso.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/bonifacio-vi.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/stefano-vi--vii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/romano.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/teodoro-ii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/giovanni-ix.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/benedetto-iv.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/leone-v.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/sergio-iii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/anastasio-iii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/landone.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/giovanni-x.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/leone-vi.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/stefano-vii--viii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/giovanni-xi0.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/leone-vii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/stefano-viii--ix.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/marino-ii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/agapito-ii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/giovanni-xii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/leone-viii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/benedetto-v.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/giovanni-xiii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/benedetto-vi.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/benedetto-vii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/giovanni-xiv.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/giovanni-xv.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/gregorio-v.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/silvestro-ii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/giovanni-xvii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/giovanni-xviii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/sergio-iv.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/benedetto-viii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/giovanni-xix.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/benedetto-ix-1.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/silvestro-iii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/benedetto-ix-2.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/gregorio-vi.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/clemente-ii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/benedetto-ix-3.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/damaso-ii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/leone-ix.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/vittore-ii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/stefano-ix--x.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/niccolo-ii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/alessandro-ii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/gregorio-vii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/vittore-iii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/urbano-ii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/pasquale-ii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/gelasio-ii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/callisto-ii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/onorio-ii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/innocenzo-ii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/celestino-ii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/lucio-ii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/eugenio-iii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/anastasio-iv.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/adriano-iv.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/alessandro-iii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/lucio-iii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/urbano-iii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/gregorio-viii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/clemente-iii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/celestino-iii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/innocenzo-iii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/onorio-iii.html',
+  'https://www.vatican.va/content/gregorius-ix/en.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/celestino-iv.html',
+  'https://www.vatican.va/content/innocentius-iv/en.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/alessandro-iv.html',
+  'https://www.vatican.va/content/urbanus-iv/en.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/clemente-iv.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/gregorio-x.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/innocenzo-v.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/adriano-v.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/giovanni-xxi.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/niccolo-iii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/martino-iv.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/onorio-iv.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/niccolo-iv.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/celestino-v.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/bonifacio-viii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/benedetto-xi.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/clemente-v.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/giovanni-xxii.html',
+  'https://www.vatican.va/content/benedictus-xii/en.html',
+  'https://www.vatican.va/content/clemens-vi/en.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/innocenzo-vi.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/urbano-v.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/gregorio-xi.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/urbano-vi.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/bonifacio-ix.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/innocenzo-vii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/gregorio-xii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/martino-v.html',
+  'https://www.vatican.va/content/eugenius-iv/en.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/niccolo-v.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/callisto-iii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/pio-ii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/paolo-ii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/sisto-iv.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/innocenzo-viii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/alessandro-vi.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/pio-iii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/giulio-ii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/leone-x.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/adriano-vi.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/clemente-vii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/paolo-iii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/giulio-iii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/marcello-ii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/paolo-iv.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/pio-iv.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/pio-v.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/gregorio-xiii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/sisto-v.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/urbano-vii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/gregorio-xiv.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/innocenzo-ix.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/clemente-viii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/leone-xi.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/paolo-v.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/gregorio-xv.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/urbano-viii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/innocenzo-x.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/alessandro-vii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/clemente-ix.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/clemente-x.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/innocenzo-xi.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/alessandro-viii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/innocenzo-xii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/clemente-xi.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/innocenzo-xiii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/benedetto-xiii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/clemente-xii.html',
+  'https://www.vatican.va/content/benedictus-xiv/en.html',
+  'https://www.vatican.va/content/clemens-xiii/en.html',
+  'https://www.vatican.va/content/clemens-xiv/en.html',
+  'https://www.vatican.va/content/pius-vi/en.html',
+  'https://www.vatican.va/content/pius-vii/en.html',
+  'https://www.vatican.va/content/leo-xii/en.html',
+  'https://www.vatican.va/content/pius-viii/en.html',
+  'https://www.vatican.va/content/gregorius-xvi/en.html',
+  'https://www.vatican.va/content/pius-ix/en.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/leone-xiii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/pio-x.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/benedetto-xv.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/pio-xi.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/pio-xii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/giovanni-xxiii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/paolo-vi.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/giovanni-paolo-i.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/giovanni-paolo-ii.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/benedetto-xvi.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/francesco.html',
+  'https://www.vatican.va/content/vatican/en/holy-father/leone-xiv.html',
+];
+
+// Cache for fetched bios
+const bioCache = {};
+
+// Wikipedia search title overrides for popes with ambiguous names
+const wikiTitles = {
+  1: 'Saint_Peter',
+  2: 'Pope_Linus',
+  3: 'Pope_Anacletus',
+  4: 'Pope_Clement_I',
+  5: 'Pope_Evaristus',
+  6: 'Pope_Alexander_I',
+  7: 'Pope_Sixtus_I',
+  8: 'Pope_Telesphorus',
+  9: 'Pope_Hyginus',
+  10: 'Pope_Pius_I',
+  11: 'Pope_Anicetus',
+  12: 'Pope_Soter',
+  13: 'Pope_Eleutherius',
+  14: 'Pope_Victor_I',
+  15: 'Pope_Zephyrinus',
+  16: 'Pope_Callixtus_I',
+  17: 'Pope_Urban_I',
+  18: 'Pope_Pontian',
+  19: 'Pope_Anterus',
+  20: 'Pope_Fabian',
+  21: 'Pope_Cornelius',
+  22: 'Pope_Lucius_I',
+  23: 'Pope_Stephen_I',
+  24: 'Pope_Sixtus_II',
+  25: 'Pope_Dionysius',
+  26: 'Pope_Felix_I',
+  27: 'Pope_Eutychian',
+  28: 'Pope_Caius',
+  29: 'Pope_Marcellinus',
+  30: 'Pope_Marcellus_I',
+  31: 'Pope_Eusebius',
+  32: 'Pope_Miltiades',
+  33: 'Pope_Sylvester_I',
+  34: 'Pope_Mark',
+  35: 'Pope_Julius_I',
+  36: 'Pope_Liberius',
+  37: 'Pope_Damasus_I',
+  38: 'Pope_Siricius',
+  39: 'Pope_Anastasius_I',
+  40: 'Pope_Innocent_I',
+  41: 'Pope_Zosimus',
+  42: 'Pope_Boniface_I',
+  43: 'Pope_Celestine_I',
+  44: 'Pope_Sixtus_III',
+  45: 'Pope_Leo_I',
+  46: 'Pope_Hilarius',
+  47: 'Pope_Simplicius',
+  48: 'Pope_Felix_III',
+  49: 'Pope_Gelasius_I',
+  50: 'Pope_Anastasius_II',
+  51: 'Pope_Symmachus',
+  52: 'Pope_Hormisdas',
+  53: 'Pope_John_I',
+  54: 'Pope_Felix_IV',
+  55: 'Pope_Boniface_II',
+  56: 'Pope_John_II',
+  57: 'Pope_Agapetus_I',
+  58: 'Pope_Silverius',
+  59: 'Pope_Vigilius',
+  60: 'Pope_Pelagius_I',
+  61: 'Pope_John_III',
+  62: 'Pope_Benedict_I',
+  63: 'Pope_Pelagius_II',
+  64: 'Pope_Gregory_I',
+  65: 'Pope_Sabinian',
+  66: 'Pope_Boniface_III',
+  67: 'Pope_Boniface_IV',
+  68: 'Pope_Adeodatus_I',
+  69: 'Pope_Boniface_V',
+  70: 'Pope_Honorius_I',
+  71: 'Pope_Severinus',
+  72: 'Pope_John_IV',
+  73: 'Pope_Theodore_I',
+  74: 'Pope_Martin_I',
+  75: 'Pope_Eugene_I',
+  76: 'Pope_Vitalian',
+  77: 'Pope_Adeodatus_II',
+  78: 'Pope_Donus',
+  79: 'Pope_Agatho',
+  80: 'Pope_Leo_II',
+  81: 'Pope_Benedict_II',
+  82: 'Pope_John_V',
+  83: 'Pope_Conon',
+  84: 'Pope_Sergius_I',
+  85: 'Pope_John_VI',
+  86: 'Pope_John_VII',
+  87: 'Pope_Sisinnius',
+  88: 'Pope_Constantine',
+  89: 'Pope_Gregory_II',
+  90: 'Pope_Gregory_III',
+  91: 'Pope_Zachary',
+  92: 'Pope_Stephen_II',
+  93: 'Pope_Paul_I',
+  94: 'Pope_Stephen_III',
+  95: 'Pope_Adrian_I',
+  96: 'Pope_Leo_III',
+  97: 'Pope_Stephen_IV',
+  98: 'Pope_Paschal_I',
+  99: 'Pope_Eugene_II',
+  100: 'Pope_Valentine',
+  101: 'Pope_Gregory_IV',
+  102: 'Pope_Sergius_II',
+  103: 'Pope_Leo_IV',
+  104: 'Pope_Benedict_III',
+  105: 'Pope_Nicholas_I',
+  106: 'Pope_Adrian_II',
+  107: 'Pope_John_VIII',
+  108: 'Pope_Marinus_I',
+  109: 'Pope_Adrian_III',
+  110: 'Pope_Stephen_V',
+  111: 'Pope_Formosus',
+  112: 'Pope_Boniface_VI',
+  113: 'Pope_Stephen_VI',
+  114: 'Pope_Romanus',
+  115: 'Pope_Theodore_II',
+  116: 'Pope_John_IX',
+  117: 'Pope_Benedict_IV',
+  118: 'Pope_Leo_V',
+  119: 'Pope_Sergius_III',
+  120: 'Pope_Anastasius_III',
+  121: 'Pope_Lando',
+  122: 'Pope_John_X',
+  123: 'Pope_Leo_VI',
+  124: 'Pope_Stephen_VII',
+  125: 'Pope_John_XI',
+  126: 'Pope_Leo_VII',
+  127: 'Pope_Stephen_VIII',
+  128: 'Pope_Marinus_II',
+  129: 'Pope_Agapetus_II',
+  130: 'Pope_John_XII',
+  131: 'Pope_Leo_VIII',
+  132: 'Pope_Benedict_V',
+  133: 'Pope_John_XIII',
+  134: 'Pope_Benedict_VI',
+  135: 'Pope_Benedict_VII',
+  136: 'Pope_John_XIV',
+  137: 'Pope_John_XV',
+  138: 'Pope_Gregory_V',
+  139: 'Pope_Sylvester_II',
+  140: 'Pope_John_XVII',
+  141: 'Pope_John_XVIII',
+  142: 'Pope_Sergius_IV',
+  143: 'Pope_Benedict_VIII',
+  144: 'Pope_John_XIX',
+  145: 'Pope_Benedict_IX',
+  146: 'Pope_Sylvester_III',
+  147: 'Pope_Benedict_IX',
+  148: 'Pope_Gregory_VI',
+  149: 'Pope_Clement_II',
+  150: 'Pope_Benedict_IX',
+  151: 'Pope_Damasus_II',
+  152: 'Pope_Leo_IX',
+  153: 'Pope_Victor_II',
+  154: 'Pope_Stephen_IX',
+  155: 'Pope_Nicholas_II',
+  156: 'Pope_Alexander_II',
+  157: 'Pope_Gregory_VII',
+  158: 'Pope_Victor_III',
+  159: 'Pope_Urban_II',
+  160: 'Pope_Paschal_II',
+  161: 'Pope_Gelasius_II',
+  162: 'Pope_Callixtus_II',
+  163: 'Pope_Honorius_II',
+  164: 'Pope_Innocent_II',
+  165: 'Pope_Celestine_II',
+  166: 'Pope_Lucius_II',
+  167: 'Pope_Eugene_III',
+  168: 'Pope_Anastasius_IV',
+  169: 'Pope_Adrian_IV',
+  170: 'Pope_Alexander_III',
+  171: 'Pope_Lucius_III',
+  172: 'Pope_Urban_III',
+  173: 'Pope_Gregory_VIII',
+  174: 'Pope_Clement_III',
+  175: 'Pope_Celestine_III',
+  176: 'Pope_Innocent_III',
+  177: 'Pope_Honorius_III',
+  178: 'Pope_Gregory_IX',
+  179: 'Pope_Celestine_IV',
+  180: 'Pope_Innocent_IV',
+  181: 'Pope_Alexander_IV',
+  182: 'Pope_Urban_IV',
+  183: 'Pope_Clement_IV',
+  184: 'Pope_Gregory_X',
+  185: 'Pope_Innocent_V',
+  186: 'Pope_Adrian_V',
+  187: 'Pope_John_XXI',
+  188: 'Pope_Nicholas_III',
+  189: 'Pope_Martin_IV',
+  190: 'Pope_Honorius_IV',
+  191: 'Pope_Nicholas_IV',
+  192: 'Pope_Celestine_V',
+  193: 'Pope_Boniface_VIII',
+  194: 'Pope_Benedict_XI',
+  195: 'Pope_Clement_V',
+  196: 'Pope_John_XXII',
+  197: 'Pope_Benedict_XII',
+  198: 'Pope_Clement_VI',
+  199: 'Pope_Innocent_VI',
+  200: 'Pope_Urban_V',
+  201: 'Pope_Gregory_XI',
+  202: 'Pope_Urban_VI',
+  203: 'Pope_Boniface_IX',
+  204: 'Pope_Innocent_VII',
+  205: 'Pope_Gregory_XII',
+  206: 'Pope_Martin_V',
+  207: 'Pope_Eugene_IV',
+  208: 'Pope_Nicholas_V',
+  209: 'Pope_Callixtus_III',
+  210: 'Pope_Pius_II',
+  211: 'Pope_Paul_II',
+  212: 'Pope_Sixtus_IV',
+  213: 'Pope_Innocent_VIII',
+  214: 'Pope_Alexander_VI',
+  215: 'Pope_Pius_III',
+  216: 'Pope_Julius_II',
+  217: 'Pope_Leo_X',
+  218: 'Pope_Adrian_VI',
+  219: 'Pope_Clement_VII',
+  220: 'Pope_Paul_III',
+  221: 'Pope_Julius_III',
+  222: 'Pope_Marcellus_II',
+  223: 'Pope_Paul_IV',
+  224: 'Pope_Pius_IV',
+  225: 'Pope_Pius_V',
+  226: 'Pope_Gregory_XIII',
+  227: 'Pope_Sixtus_V',
+  228: 'Pope_Urban_VII',
+  229: 'Pope_Gregory_XIV',
+  230: 'Pope_Innocent_IX',
+  231: 'Pope_Clement_VIII',
+  232: 'Pope_Leo_XI',
+  233: 'Pope_Paul_V',
+  234: 'Pope_Gregory_XV',
+  235: 'Pope_Urban_VIII',
+  236: 'Pope_Innocent_X',
+  237: 'Pope_Alexander_VII',
+  238: 'Pope_Clement_IX',
+  239: 'Pope_Clement_X',
+  240: 'Pope_Innocent_XI',
+  241: 'Pope_Alexander_VIII',
+  242: 'Pope_Innocent_XII',
+  243: 'Pope_Clement_XI',
+  244: 'Pope_Innocent_XIII',
+  245: 'Pope_Benedict_XIII',
+  246: 'Pope_Clement_XII',
+  247: 'Pope_Benedict_XIV',
+  248: 'Pope_Clement_XIII',
+  249: 'Pope_Clement_XIV',
+  250: 'Pope_Pius_VI',
+  251: 'Pope_Pius_VII',
+  252: 'Pope_Leo_XII',
+  253: 'Pope_Pius_VIII',
+  254: 'Pope_Gregory_XVI',
+  255: 'Pope_Pius_IX',
+  256: 'Pope_Leo_XIII',
+  257: 'Pope_Pius_X',
+  258: 'Pope_Benedict_XV',
+  259: 'Pope_Pius_XI',
+  260: 'Pope_Pius_XII',
+  261: 'Pope_John_XXIII',
+  262: 'Pope_Paul_VI',
+  263: 'Pope_John_Paul_I',
+  264: 'Pope_John_Paul_II',
+  265: 'Pope_Benedict_XVI',
+  266: 'Pope_Francis',
+  267: 'Pope_Leo_XIV',
+};
+
+async function fetchBio(popeIndex) {
+  const pope = popes[popeIndex];
+  if (bioCache[pope.n] !== undefined) return bioCache[pope.n];
+
+  const title = wikiTitles[pope.n];
+  if (!title) { bioCache[pope.n] = null; return null; }
+
+  try {
+    const url = `https://en.wikipedia.org/api/rest_v1/page/summary/${title}`;
+    const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
+    if (!res.ok) throw new Error('not found');
+    const data = await res.json();
+    const text = data.extract || null;
+    bioCache[pope.n] = text;
+    return text;
+  } catch (e) {
+    bioCache[pope.n] = null;
+    return null;
+  }
+}
+
+let currentPopeIndex = 0;
+
+function openModal(index) {
+  currentPopeIndex = index;
+  const pope = popes[index];
+
+  // Populate static fields
+  document.getElementById('modalNumber').textContent = `Pope #${pope.n} · ${eraLabels[pope.era]}`;
+  document.getElementById('modalName').textContent = pope.name;
+  document.getElementById('modalDates').textContent = pope.dates;
+  document.getElementById('modalEra').textContent = eraLabels[pope.era];
+  document.getElementById('modalNavLabel').textContent = `${pope.n} of 267`;
+
+  const img = document.getElementById('modalImg');
+  img.src = pope.img || PLACEHOLDER;
+  img.alt = `Portrait of Pope ${pope.name}`;
+  img.onerror = () => { img.onerror = null; img.src = PLACEHOLDER; };
+
+  // Links
+  const vUrl = vaticanUrls[pope.n];
+  const wTitle = wikiTitles[pope.n];
+  const links = [];
+  if (vUrl) links.push(`<a href="${vUrl}" target="_blank" rel="noopener">Vatican.va ↗</a>`);
+  if (wTitle) links.push(`<a href="https://en.wikipedia.org/wiki/${wTitle}" target="_blank" rel="noopener">Wikipedia ↗</a>`);
+  document.getElementById('modalLink').innerHTML = links.join(' &nbsp;·&nbsp; ');
+
+  // Nav buttons
+  document.getElementById('modalPrev').disabled = index === 0;
+  document.getElementById('modalNext').disabled = index === popes.length - 1;
+
+  // Show loading state for bio
+  document.getElementById('modalBio').innerHTML = '<div class="modal-bio-loading">Loading biography…</div>';
+
+  // Open overlay
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+
+  // Fetch bio async from Wikipedia
+  fetchBio(index).then(bio => {
+    if (currentPopeIndex !== index) return;
+    if (bio && bio.length > 40) {
+      // Wikipedia extract is plain text; split on double newlines or just wrap whole thing
+      const paras = bio.split(/\n\n+/).filter(Boolean).map(p => `<p>${p}</p>`).join('');
+      document.getElementById('modalBio').innerHTML = paras || `<p>${bio}</p>`;
+    } else {
+      document.getElementById('modalBio').innerHTML =
+        `<p style="color:rgba(245,240,232,0.4);font-style:italic">No biographical summary available for this pope.</p>`;
+    }
+  });
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Card click → open modal
+grid.addEventListener('click', (e) => {
+  const card = e.target.closest('.card');
+  if (!card) return;
+  const index = parseInt(card.dataset.index, 10);
+  openModal(index);
+});
+
+// Close button
+document.getElementById('modalClose').addEventListener('click', closeModal);
+
+// Click overlay background to close
+document.getElementById('modalOverlay').addEventListener('click', (e) => {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+});
+
+// Prev / Next
+document.getElementById('modalPrev').addEventListener('click', () => {
+  if (currentPopeIndex > 0) openModal(currentPopeIndex - 1);
+});
+document.getElementById('modalNext').addEventListener('click', () => {
+  if (currentPopeIndex < popes.length - 1) openModal(currentPopeIndex + 1);
+});
+
+// Keyboard navigation
+document.addEventListener('keydown', (e) => {
+  if (!document.getElementById('modalOverlay').classList.contains('open')) return;
+  if (e.key === 'Escape') closeModal();
+  if (e.key === 'ArrowLeft' && currentPopeIndex > 0) openModal(currentPopeIndex - 1);
+  if (e.key === 'ArrowRight' && currentPopeIndex < popes.length - 1) openModal(currentPopeIndex + 1);
+});
+
+// ── Init ───────────────────────────────────────────────────────────────────
+buildCards();
+revealOnLoad();
+</script>
+</body>
+</html>
